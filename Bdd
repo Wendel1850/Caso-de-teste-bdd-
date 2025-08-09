@@ -1,0 +1,77 @@
+Exemplo de Caso de Teste BDD em Cucumber
+
+Aqui está um exemplo de caso de teste BDD em Cucumber para uma funcionalidade de carrinho de compras:
+Funcionalidade: Carrinho de Compras
+  Como usuário
+  Eu quero poder adicionar produtos ao carrinho
+  Para realizar compras online
+
+Cenário: Adicionar produto ao carrinho
+  Dado que eu estou na página do produto
+  Quando eu clico no botão "Adicionar ao Carrinho"
+  Então o produto é adicionado ao carrinho
+
+Cenário: Remover produto do carrinho
+  Dado que eu estou na página do carrinho
+  E o produto está no carrinho
+  Quando eu clico no botão "Remover"
+  Então o produto é removido do carrinho
+
+Implementação em Java com Cucumber
+import io.cucumber.java.pt.Dado;
+import io.cucumber.java.pt.Então;
+import io.cucumber.java.pt.Quando;
+
+public class CarrinhoDeComprasStepdefs {
+    private CarrinhoDeCompras carrinho;
+
+    @Dado("que eu estou na página do produto")
+    public void queEuEstouNaPáginaDoProduto() {
+        carrinho = new CarrinhoDeCompras();
+    }
+
+    @Quando("eu clico no botão {string}")
+    public void euClicoNoBotão(String botao) {
+        if (botao.equals("Adicionar ao Carrinho")) {
+            carrinho.adicionarProduto();
+        } else if (botao.equals("Remover")) {
+            carrinho.removerProduto();
+        }
+    }
+
+    @Então("o produto é adicionado ao carrinho")
+    public void oProdutoÉAdicionadoAoCarrinho() {
+        assertTrue(carrinho.getProdutos().size() > 0);
+    }
+
+    @Então("o produto é removido do carrinho")
+    public void oProdutoÉRemovidoDoCarrinho() {
+        assertTrue(carrinho.getProdutos().size() == 0);
+    }
+}
+Classe CarrinhoDeCompras
+import java.util.ArrayList;
+import java.util.List;
+
+public class CarrinhoDeCompras {
+    private List<String> produtos;
+
+    public CarrinhoDeCompras() {
+        this.produtos = new ArrayList<>();
+    }
+
+    public void adicionarProduto() {
+        produtos.add("Produto");
+    }
+
+    public void removerProduto() {
+        if (!produtos.isEmpty()) {
+            produtos.remove(0);
+        }
+    }
+
+    public List<String> getProdutos() {
+        return produtos;
+    }
+}
+Esse exemplo demonstra como implementar um caso de teste BDD para uma funcionalidade de carrinho de compras usando Cucumber e Java.
